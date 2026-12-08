@@ -45,4 +45,5 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:24.0.0'
     implementation 'org.codehaus.groovy:groovy-all:3.0.12'
     implementation 'com.google.guava:guava:32.0.0-jre'
+    testImplementation 'junit:junit:4.13.2'
 }

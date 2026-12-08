@@ -11,7 +11,6 @@ import com.google.gson.JsonDeserializer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializer;
-import com.google.gson.ToNumberPolicy;
 import lombok.Getter;
 import us.mcparks.achievables.triggers.AchievableTrigger;
 
@@ -34,7 +33,10 @@ public class AchievableGsonManager {
                         }
                         return map;
                     })
-            .setObjectToNumberStrategy(ToNumberPolicy.LONG_OR_DOUBLE);
+            // Whole numbers in state come back as Integer if they fit, else Long; others as Double.
+            // Scripts' in/contains/indexOf use equals, and Integer.equals(Long) is false, so reloaded
+            // state must have the types scripts produce in a session (see CanonicalNumbers).
+            .setObjectToNumberStrategy(CanonicalNumbers.GSON_STRATEGY);
 
     @Getter
     private static Gson gson = defaultGsonBuilder.create();

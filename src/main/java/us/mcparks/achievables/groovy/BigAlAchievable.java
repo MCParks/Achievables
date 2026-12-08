@@ -236,7 +236,8 @@ public class BigAlAchievable extends AbstractStatefulAchievable implements Backf
         final AchievablePlayer player;
         final InitialStateBackedMap state;
         final InitialStateBackedMap shared;
-        final Event event;
+        // the event as the script sees it: a ScriptEventView, so whole numbers have the canonical type
+        final Object event;
 
         ScriptThisObject(AchievablePlayer player, Supplier<Map<String, Object>> initialPlayerStateSupplier, Supplier<Map<String, Object>> initialStaticStateSupplier, Map<String,Object> state, Map<String,Object> shared, Event event) {
             this(player, new InitialStateBackedMap(state, initialPlayerStateSupplier), new InitialStateBackedMap(shared, initialStaticStateSupplier), event);
@@ -246,7 +247,7 @@ public class BigAlAchievable extends AbstractStatefulAchievable implements Backf
             this.player = player;
             this.state = state;
             this.shared = shared;
-            this.event = event;
+            this.event = ScriptEventView.of(event);
         }
 
     }
