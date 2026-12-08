@@ -11,7 +11,7 @@ import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
 
-/** The older string-script achievables (daily challenges, AchievableFactory) get the same event view. */
+/** The older string-script achievables (daily challenges, AchievableFactory) get the same state types after a reload. */
 public class SimpleStateReloadTest {
 
     @Test
@@ -25,11 +25,11 @@ public class SimpleStateReloadTest {
         initial.put("currentProgress", 0);
         SimpleStateAchievable achievable = new SimpleStateAchievable(initial, new HashMap<>(),
                 "{ state.currentProgress >= 100 }",
-                EventScript.of(StateReloadMembershipTest.WideIdEvent.class,
-                        "{ if (!state.ids.contains(event.longId)) { state.ids.add(event.longId); state.currentProgress++ } }"));
+                EventScript.of(StateReloadMembershipTest.RideEvent.class,
+                        "{ if (!state.ids.contains(event.rideId)) { state.ids.add(event.rideId); state.currentProgress++ } }"));
 
         EventAchievableTrigger trigger = new EventAchievableTrigger(
-                new StateReloadMembershipTest.WideIdEvent(player, 41L, (short) 1, (byte) 1, 1L));
+                new StateReloadMembershipTest.RideEvent(player, 41));
         achievable.process(trigger);
         achievable.process(trigger);
         manager.restart();

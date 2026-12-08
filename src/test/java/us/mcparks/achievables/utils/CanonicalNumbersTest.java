@@ -1,6 +1,7 @@
 package us.mcparks.achievables.utils;
 
 import org.junit.Test;
+import us.mcparks.achievables.AchievableManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,7 +18,7 @@ public class CanonicalNumbersTest {
 
     private static Map<String, Object> roundTrip(Map<String, Object> state) {
         String json = AchievableGsonManager.getGson().toJson(state);
-        return AchievableGsonManager.getGson().fromJson(json, us.mcparks.achievables.AchievableManager.achievableStateMapType);
+        return AchievableGsonManager.getGson().fromJson(json, AchievableManager.achievableStateMapType);
     }
 
     private static void assertSameValueAndType(Object expected, Object actual) {
@@ -75,7 +76,7 @@ public class CanonicalNumbersTest {
     @Test
     public void wholeNumberBeyondLongRangeReloadsAsDouble() {
         Map<String, Object> reloaded = AchievableGsonManager.getGson().fromJson("{\"n\": 123456789012345678901234567890}",
-                us.mcparks.achievables.AchievableManager.achievableStateMapType);
+                AchievableManager.achievableStateMapType);
         assertSameValueAndType(1.2345678901234568e29d, reloaded.get("n"));
     }
 
