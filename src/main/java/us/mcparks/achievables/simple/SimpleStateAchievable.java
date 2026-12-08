@@ -11,6 +11,7 @@ import us.mcparks.achievables.Achievables;
 import us.mcparks.achievables.events.PlayerEvent;
 import us.mcparks.achievables.framework.AbstractStatefulAchievable;
 import us.mcparks.achievables.framework.AchievablePlayer;
+import us.mcparks.achievables.groovy.ScriptEventView;
 import us.mcparks.achievables.utils.AchievableGsonManager;
 import us.mcparks.achievables.utils.GroovyEvaluator;
 import us.mcparks.achievables.triggers.AchievableTrigger;
@@ -94,7 +95,7 @@ public class SimpleStateAchievable extends AbstractStatefulAchievable {
             if (eventHandlers.containsKey(trigger.getType())) {
                 eventHandlers.get(trigger.getType()).forEach(
                         script -> {
-                            runScriptForPlayer(player, script, Maps.of("event", ((EventAchievableTrigger) trigger).getEvent()));
+                            runScriptForPlayer(player, script, Maps.of("event", ScriptEventView.of(((EventAchievableTrigger) trigger).getEvent())));
                             try {
                                 Achievables.getInstance().getAchievableManager().setPlayerState(player, this, (Map<String, Object>) evaluator.getVariable("state"), savePlayerState);
                             } catch (ExecutionException e) {
